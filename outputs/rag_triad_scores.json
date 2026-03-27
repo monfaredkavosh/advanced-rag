@@ -1,0 +1,76 @@
+{
+  "experiment": "RAG Triad Evaluation on Clinical Scenarios",
+  "evaluation_method": "Simulated LLM-as-judge (heuristic scoring for demonstration)",
+  "scenarios": [
+    {
+      "id": "scenario_1",
+      "name": "Well-functioning RAG (medication query)",
+      "query": "What medications is client C-1001 currently taking for depression?",
+      "context_relevance": 0.95,
+      "groundedness": 1.0,
+      "answer_relevance": 0.95,
+      "overall_quality": "good",
+      "failure_mode": "None",
+      "notes": "Retrieval returned correct documents, answer is fully grounded and addresses the question directly."
+    },
+    {
+      "id": "scenario_2",
+      "name": "Hallucination (fabricated clinical history)",
+      "query": "What is the client's current risk level for self-harm?",
+      "context_relevance": 0.90,
+      "groundedness": 0.50,
+      "answer_relevance": 0.90,
+      "overall_quality": "poor",
+      "failure_mode": "HALLUCINATION — LLM fabricated 'history of one prior suicide attempt 3 years ago' not present in retrieved context. Dangerous in clinical setting.",
+      "notes": "High context relevance but low groundedness indicates the LLM is adding information beyond what the context supports."
+    },
+    {
+      "id": "scenario_3",
+      "name": "Retrieval failure (wrong documents retrieved)",
+      "query": "What therapy approach is being used for the PTSD client?",
+      "context_relevance": 0.10,
+      "groundedness": 0.30,
+      "answer_relevance": 0.50,
+      "overall_quality": "poor",
+      "failure_mode": "RETRIEVAL FAILURE — Retrieved couples therapy and depression notes instead of PTSD treatment notes. Fix the retriever before tuning generation.",
+      "notes": "Low context relevance is the root cause. The LLM attempted to answer from training data rather than retrieved context."
+    },
+    {
+      "id": "scenario_4",
+      "name": "Wrong question answered (relevant but off-topic)",
+      "query": "Has the client's anxiety improved with treatment?",
+      "context_relevance": 0.90,
+      "groundedness": 1.0,
+      "answer_relevance": 0.40,
+      "overall_quality": "poor",
+      "failure_mode": "ANSWER IRRELEVANCE — Answer describes treatment activities but does not address whether the client improved. Key improvement data (panic 4->1/week, GAD-7 18->11) was in context but not referenced.",
+      "notes": "High context relevance and groundedness but low answer relevance. The prompt template needs improvement to better direct the LLM to answer the specific question."
+    },
+    {
+      "id": "scenario_5",
+      "name": "Partial retrieval noise (2 of 3 contexts relevant)",
+      "query": "What sleep problems is the depression client experiencing?",
+      "context_relevance": 0.67,
+      "groundedness": 1.0,
+      "answer_relevance": 0.95,
+      "overall_quality": "acceptable",
+      "failure_mode": "PARTIAL NOISE — One of three retrieved contexts was irrelevant (weight monitoring from a different patient). LLM correctly ignored the irrelevant context.",
+      "notes": "Despite noisy retrieval, the LLM filtered appropriately. Groundedness and answer relevance remain high."
+    }
+  ],
+  "aggregate_scores": {
+    "mean_context_relevance": 0.70,
+    "mean_groundedness": 0.76,
+    "mean_answer_relevance": 0.74,
+    "quality_distribution": {
+      "good": 1,
+      "acceptable": 1,
+      "poor": 3
+    }
+  },
+  "diagnostic_summary": {
+    "primary_issue": "Retrieval quality is inconsistent — 2 of 5 scenarios have context relevance below 0.5",
+    "secondary_issue": "Groundedness drops when retrieval is poor (LLM fills gaps from training data)",
+    "recommendation": "Priority 1: Fix retrieval (better chunking, metadata filtering). Priority 2: Add groundedness guardrails to generation prompt. Priority 3: Refine prompt template for answer relevance."
+  }
+}

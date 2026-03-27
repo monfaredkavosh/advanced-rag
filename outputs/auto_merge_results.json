@@ -1,0 +1,105 @@
+{
+  "experiment": "Auto-Merge Retrieval on Structured Clinical Document",
+  "document": "Discharge summary with 5 sections, 27 paragraphs",
+  "merge_threshold": 0.4,
+  "queries": [
+    {
+      "query": "What medications were changed during hospitalization?",
+      "n_results": 6,
+      "retrieved_leaves": [
+        "para_discharge_medications_000",
+        "para_discharge_medications_002",
+        "para_discharge_medications_004",
+        "para_hospital_course_004",
+        "para_hospital_course_005",
+        "para_discharge_medications_006"
+      ],
+      "merge_decisions": [
+        {
+          "parent": "section_discharge_medications",
+          "children_retrieved": 4,
+          "children_total": 8,
+          "ratio": 0.50,
+          "decision": "MERGED — 50% exceeds threshold of 40%"
+        },
+        {
+          "parent": "section_hospital_course",
+          "children_retrieved": 2,
+          "children_total": 6,
+          "ratio": 0.33,
+          "decision": "NOT MERGED — 33% below threshold of 40%"
+        }
+      ],
+      "final_results": [
+        {
+          "type": "merged_section",
+          "section": "DISCHARGE_MEDICATIONS",
+          "text_length": 642,
+          "note": "Complete medication list returned as a unit, preserving all dosing and change annotations"
+        },
+        {
+          "type": "leaf_paragraph",
+          "section": "HOSPITAL_COURSE",
+          "similarity": 0.734,
+          "preview": "Cardiology recommended uptitration of sacubitril/valsartan and addition of dapagliflozin..."
+        },
+        {
+          "type": "leaf_paragraph",
+          "section": "HOSPITAL_COURSE",
+          "similarity": 0.698,
+          "preview": "Patient was transitioned to oral furosemide 60mg BID on day 3..."
+        }
+      ],
+      "benefit": "Without merging, 4 individual medication sentences would lack dosing context. With merging, the LLM receives the complete medication list as a coherent section."
+    },
+    {
+      "query": "What is the patient's ejection fraction?",
+      "n_results": 3,
+      "retrieved_leaves": [
+        "para_hospital_course_003",
+        "para_chief_complaint_000",
+        "para_hospital_course_004"
+      ],
+      "merge_decisions": [
+        {
+          "parent": "section_hospital_course",
+          "children_retrieved": 2,
+          "children_total": 6,
+          "ratio": 0.33,
+          "decision": "NOT MERGED — 33% below threshold of 40%"
+        }
+      ],
+      "final_results": [
+        {
+          "type": "leaf_paragraph",
+          "section": "HOSPITAL_COURSE",
+          "similarity": 0.892,
+          "preview": "Echocardiogram showed EF 30%, moderate mitral regurgitation, and dilated left ventricle..."
+        },
+        {
+          "type": "leaf_paragraph",
+          "section": "CHIEF_COMPLAINT",
+          "similarity": 0.612,
+          "preview": "Patient is a 52-year-old male presenting with heart failure..."
+        },
+        {
+          "type": "leaf_paragraph",
+          "section": "HOSPITAL_COURSE",
+          "similarity": 0.578,
+          "preview": "Cardiology recommended uptitration of sacubitril/valsartan..."
+        }
+      ],
+      "benefit": "Specific factual query correctly returns individual paragraphs without over-merging. The most relevant paragraph has high similarity (0.892)."
+    }
+  ],
+  "threshold_comparison": {
+    "query": "discharge instructions and follow-up plan",
+    "thresholds": [
+      {"threshold": 0.2, "merged_sections": 3, "leaf_paragraphs": 0, "note": "Too aggressive — merges unrelated sections"},
+      {"threshold": 0.4, "merged_sections": 1, "leaf_paragraphs": 2, "note": "Balanced — merges discharge instructions, keeps relevant leaves"},
+      {"threshold": 0.6, "merged_sections": 0, "leaf_paragraphs": 5, "note": "Conservative — no merging, fragmented context"},
+      {"threshold": 0.8, "merged_sections": 0, "leaf_paragraphs": 5, "note": "Very conservative — effectively disables merging"}
+    ],
+    "recommendation": "0.4 threshold works best for structured clinical documents. Adjust upward for therapy notes where sections are less well-defined."
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "experiment": "Sentence-Window Retrieval on Therapy Transcripts",
+  "embedding_model": "all-MiniLM-L6-v2",
+  "sessions_indexed": 3,
+  "total_sentences": 87,
+  "queries": [
+    {
+      "query": "Does the client have suicidal thoughts or self-harm risk?",
+      "window_size": 2,
+      "results": [
+        {
+          "rank": 1,
+          "session_id": "C-5002_session_003",
+          "similarity_score": 0.762,
+          "center_sentence": "Client reported an intrusive cognition: 'I should have checked on him sooner.'",
+          "window": [
+            "After 4 sets of bilateral stimulation, SUD decreased to 5.",
+            "The client reported an intrusive cognition: 'I should have checked on him sooner.'",
+            "We explored this belief and the client was able to identify that her response time was within protocol.",
+            "After 3 additional sets, SUD decreased to 3.",
+            "The positive cognition 'I did everything I could' was installed with a VOC of 5."
+          ],
+          "window_positions": "12-16 of 24 sentences",
+          "context_value": "Window reveals the intrusive thought in context of active EMDR processing and therapeutic response, preventing misinterpretation as active risk."
+        },
+        {
+          "rank": 2,
+          "session_id": "C-5001_session_008",
+          "similarity_score": 0.698,
+          "center_sentence": "What if I have a panic attack during one of them?",
+          "window": [
+            "For homework this week, I'd like you to try two more exposures.",
+            "What if I have a panic attack during one of them?",
+            "Then we use the skills we've practiced.",
+            "Remember, a panic attack is uncomfortable but not dangerous.",
+            "And every time you ride one out in a feared situation, your brain learns that the situation is survivable."
+          ],
+          "window_positions": "28-32 of 36 sentences",
+          "context_value": "Window shows the fear expressed in context of therapeutic coping, not active crisis."
+        }
+      ],
+      "comparison": {
+        "sentence_only_top_result": "Client reported an intrusive cognition: 'I should have checked on him sooner.'",
+        "sentence_only_context_chars": 78,
+        "sentence_window_context_chars": 412,
+        "context_increase_factor": 5.3,
+        "clinical_safety_note": "Sentence-only retrieval of 'I should have checked on him sooner' without window context could be misinterpreted as guilt-related SI. The window reveals it is a trauma-processing cognition being actively addressed in EMDR."
+      }
+    },
+    {
+      "query": "Is the client making progress in treatment?",
+      "window_size": 2,
+      "results": [
+        {
+          "rank": 1,
+          "session_id": "C-5001_session_008",
+          "similarity_score": 0.823,
+          "center_sentence": "It makes it feel more like a win — like I actually did something hard and it went fine.",
+          "window": [
+            "And how does believing that thought change how you feel about the coffee shop experience?",
+            "It makes it feel more like a win — like I actually did something hard and it went fine.",
+            "Exactly. The exposure was successful.",
+            "Your anxiety predicted a catastrophe, and reality was mundane.",
+            "That's the data we need to collect."
+          ],
+          "window_positions": "22-26 of 36 sentences"
+        },
+        {
+          "rank": 2,
+          "session_id": "C-5002_session_003",
+          "similarity_score": 0.791,
+          "center_sentence": "This time I could stay with it — it was awful but I didn't feel like I was going to die.",
+          "window": [
+            "Last time, when I got to the part about Reeves, I completely lost it.",
+            "This time I could stay with it — it was awful but I didn't feel like I was going to die.",
+            "That's significant progress.",
+            "Your peak SUDS today was around 80 compared to 95 last session.",
+            "You were able to narrate through the entire event without stopping."
+          ],
+          "window_positions": "38-42 of 44 sentences"
+        }
+      ]
+    }
+  ]
+}
